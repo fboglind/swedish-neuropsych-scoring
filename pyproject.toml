@@ -24,6 +24,9 @@ dependencies = [
     "networkx",
     "lxml",
     "wordfreq>=3.0",
+    "openpyxl",
+    "matplotlib",
+    "statsmodels>=0.14",
 ]
 
 [project.optional-dependencies]

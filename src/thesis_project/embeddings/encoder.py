@@ -3,6 +3,7 @@
 Text embedding classes for computing semantic representations using transformer models.
 """
 
+import hashlib
 from abc import ABC, abstractmethod
 
 import numpy as np
@@ -149,7 +150,9 @@ class MockEmbedder(Embedder):
     def embed(self, text: str) -> np.ndarray:
         """Get deterministic random embedding for text."""
         if text not in self.cache:
-            rng = np.random.RandomState(hash(text) % 2**31)
+            # hash(text) would change between processes (PYTHONHASHSEED)
+            digest = hashlib.blake2b(text.encode("utf-8"), digest_size=4).digest()
+            rng = np.random.RandomState(int.from_bytes(digest, "little"))
             self.cache[text] = rng.randn(self.dim).astype(np.float32)
         return self.cache[text]
 

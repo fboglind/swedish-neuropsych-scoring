@@ -20,6 +20,7 @@ env/
 
 # Ignore dataset and output files
 data/processed/
+h70out/
 *.csv
 *.xlsx
 *.tsv

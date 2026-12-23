@@ -69,7 +69,7 @@ citable version** of the synthetic dataset is archived at Språkbanken Text
 
 Generated outputs (scored CSVs, figures, embedding caches) are written to `data/processed/` and are reproducible from the pipelines above.
 
-Lexical resources (SALDO etc.) are **not** redistributed here due to their own licensing (`data/lexical/` is git-ignored), but are available from [Språkbanken Text](https://spraakbanken.gu.se/resurser) and build
+Lexical resources (SALDO etc.) are available from [Språkbanken Text](https://spraakbanken.gu.se/resurser). Build
 the SALDO graph with:
 
 ```bash
@@ -114,8 +114,8 @@ is configured in `configs/_default_configs.yaml`.
 
 `h70pipeline.py` scores BNT and SVF answers from a clinical file (H70) and tests
 whether the closeness of naming errors says anything about MoCA beyond the ordinary
-score. It is run by the project's supervisor on a closed platform, and only summary
-tables leave it. **No H70 data is in this repository.**
+score. It is meant to be run on a closed platform, and only summary
+tables leave it.
 
 To try it on an invented file, with random embeddings and no download:
 
@@ -138,7 +138,6 @@ on the platform in `docs/phase_6_run_guide.md`.
 | SQ3 — human-rater alignment         | `scripts/sq3_analyze.py`, `src/thesis_project/evaluation/sq3_*.py` |
 
 Per-phase methodology notes are in `docs/`.
-
 
 
 ## Tests

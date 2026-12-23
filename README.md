@@ -110,6 +110,25 @@ Available `--model` values: `kb-bert`, `sbert-swedish`, `e5-large`,
 Qwen3, EmbeddingGemma, and Harrier variants used for model-sensitivity analysis)
 is configured in `configs/_default_configs.yaml`.
 
+## H70 runs
+
+`h70pipeline.py` scores BNT and SVF answers from a clinical file (H70) and tests
+whether the closeness of naming errors says anything about MoCA beyond the ordinary
+score. It is run by the project's supervisor on a closed platform, and only summary
+tables leave it. **No H70 data is in this repository.**
+
+To try it on an invented file, with random embeddings and no download:
+
+```bash
+python scripts/make_fake_h70file.py --n 200 --seed 42 --out h70out/fake.csv
+python h70pipeline.py check --mock --input h70out/fake.csv --out h70out
+python h70pipeline.py run --mock --input h70out/fake.csv --out h70out
+```
+
+Without `--mock` it needs the versions in `requirements-h70.txt`, in an environment
+of its own. The analysis plan is in `docs/phase_6_h70methodology.md`, and the steps
+on the platform in `docs/phase_6_run_guide.md`.
+
 ## Mapping to the thesis
 
 | Thesis question                     | Code                                                         |

@@ -1,0 +1,100 @@
+# configs/h70.yaml
+# Phase 6. Everything here is fixed before the real file is scored (see D9).
+version: 1
+seed: 42
+
+columns:                       # internal name: column in the file
+  person_id: LOPNR
+  mmse: MMSE
+  moca: MOCA
+  sex: SEX                     # 1 = man, 2 = woman
+  edu: EDU                     # years of education
+  age: AGE
+  svf_score: svf_score
+  bnt_score: bnt_score
+  svf_switches: svf_switches
+  bnt: BNT
+  svf: SVF
+optional_columns:
+  diagnosis: Kategori
+never_read: [PROBNR]
+
+bnt:
+  pictures: [säng, penna, visselpipa, kam, såg, helikopter, bläckfisk, galge,
+             kamel, kringla, racket, vulkan, pil, jordglob, bäver, noshörning,
+             iglo, domino, rulltrappa, hängmatta, pelikan, pyramid, passare,
+             dragspel, sparris, lås, "ok", sfinx, spalje, gradskiva]
+  accepted:                    # correct answers that the compound rule cannot find
+    säng: [bädd]
+    visselpipa: [vissla, domarpipa, signalpipa]
+    kam: [kammen, kammar]
+    såg: [fogsvans]
+    galge: [galgar, hängare, klädhängare]
+    kamel: [dromedar]
+    kringla: [pretzel]
+    racket: [rackett, tennisraket]
+    bäver: [bävrar]
+    iglo: [igloo]
+    dragspel: [dragharmonika, handklaver, durspel]
+    lås: [regel, rigel, hasp, haspel]      # Tallberg's own target here is "regel"
+    "ok": [oxok, dragok, dubbelok, träok]  # too short for the compound rule
+    sfinx: [sfinks, sphinx]
+  doubtful:                    # NOT accepted. Fredrik and D decide before the freeze.
+    visselpipa: [pipa]
+    bläckfisk: [octopus]
+    racket: [raket]
+    jordglob: [jordklot, jordklott, världsglob]
+    noshörning: [rhino]
+    iglo: [snöhus]
+    dragspel: [harmonika]
+    gradskiva: [vinkelmätare, transportör]
+  endings: ["n", en, et, t, r, ar, er, s, na, arna, erna]
+  prefix_ok: [domino]          # dominobricka, dominospel
+
+cleaning:                      # plain strings on purpose: YAML reads some bare words as true/false
+  stop_words: >
+    jag du han hon hen vi ni man mig dig sig oss er honom henne hans hennes deras
+    den det de dem dom denna detta dessa en ett två tre min mitt mina din ditt dina sin sitt sina
+    nån någon nåt något nåra några ingen inget inga annan annat andra all allt alla själv
+    sån sådan sånt sådant såna sådana vilken vilket vilka vad vem hur var varför vars som
+    och men att om så då än fast fastän medan därför ifall när där här dit hit
+    i på av till från för med utan under över vid hos genom mot mellan efter före bakom framför
+    ur åt kring runt bland upp ner ut in
+    är vara varit blir blev bli har hade ha haft kan kunde ska skall skulle vill ville måste
+    får fick få gör gjorde göra kommer kom komma finns fanns finnas ser se sett står stå sitter brukar
+    heter hette heta hetat kallas kallar kallade kalla säger sa sade säga sagt
+    tror trodde tro tycker tyckte tänker tänkte tänka menar mena vet visste veta
+    minns mindes minnas känner känns gissa gissar gissning
+    ja jo jaha jaså joda mm mhm hm hmm hhhm eh öh äh eee eeh oj åh ah aha okej va pass
+    inte ej aldrig nu sen sedan igen redan just helt väldigt mycket lite ganska hela tiden still
+    väl ju bara också även ändå kanske nog typ liksom ungefär faktiskt egentligen precis exakt
+    alltså såhär sådär heller åtminstone iallafall säkert visst slags sorts
+    ihåg aning namn namnet namnen ord ordet sak saken saker sakerna grej grejen grejer
+    nånting någonting ingenting bild bilden bilder skallen huvudet minnet
+    gud herregud fan sjutton tusan jävlar usch fy tack förlåt ursäkta klokt
+  new_attempt: nej nä nää eller förlåt
+  cut_before: till på med i av från som att där när vid under över
+
+svf:
+  cluster_threshold: 0.45      # thesis value, not re-calibrated
+  frequency_source: wordfreq
+
+models:                        # the first one is the main model
+  - label: Swedish-SBERT
+    name: KBLab/sentence-bert-swedish-cased
+    revision: 6b5e83cd29c03729cfdc33d13b1423399b0efb5c
+  - label: Saga-v1
+    name: SagaEmbed/saga-embed_v1
+    revision: 5f5975288b821c190ab9e51134cea45516199816
+    prefix: "task: semantic similarity | query: "   # from its model page
+  - label: Saga-v2
+    name: naiss-se/sv-embed-saga-v2
+    revision: fa6fe69c5fa547303461cb594a2df849f52ce206
+
+analysis:
+  outcome: moca
+  covariates: [female, edu, edu_le12, age]
+  bnt_scoring: tallberg        # or exact
+  moca_education_point: included   # or not-included
+  min_persons: 30              # below this, no regression is run
+  small_cell: 5                # smaller counts are shown as "<5"

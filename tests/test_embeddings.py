@@ -1,5 +1,7 @@
 """Tests for embedding extraction with configurable pooling."""
 import os
+import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -48,6 +50,22 @@ def test_mock_embedder_different_words():
     v1 = emb.embed("kamel")
     v2 = emb.embed("elefant")
     assert not np.array_equal(v1, v2)
+
+
+def test_mock_embedder_is_the_same_in_every_process():
+    """The seed must not depend on hash(), which PYTHONHASHSEED changes."""
+    code = (
+        "from thesis_project.embeddings import MockEmbedder;"
+        "print(MockEmbedder(dim=4).embed('bäver').tolist())"
+    )
+    outputs = {
+        subprocess.run(
+            [sys.executable, "-c", code], check=True, capture_output=True, text=True,
+            env={**os.environ, "PYTHONHASHSEED": hash_seed},
+        ).stdout
+        for hash_seed in ("1", "2")
+    }
+    assert len(outputs) == 1
 
 
 def test_kbbert_rejects_invalid_pooling():

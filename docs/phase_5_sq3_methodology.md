@@ -29,7 +29,7 @@ through SQ2 and SQ4.
 2. **Qualitative divergence analysis** (§4.3.2, planned, with extension into
    §5.4). Catalog of high-disagreement pairs, interpreted with reference to
    SALDO and discussed with a practising speech-language pathologist
-   (Elisabeth) in a semi-structured interview.
+   in a semi-structured interview.
 
 The two strands answer different sub-questions and are reported separately.
 
@@ -305,7 +305,7 @@ For each divergence case, the thesis author records:
 - A one-sentence description of the apparent source of disagreement
 
 The catalog is committed to the repository as `sq3_divergence_catalog.csv`
-and is the input material for the Elisabeth interview (§9).
+and is the input material for the interview (§9).
 
 ### 8.3 Typology
 
@@ -316,12 +316,12 @@ SALDO-OOV"). The typology is *emergent from the data*, not pre-registered;
 this is explicitly flagged in the Results section as a non-pre-specified
 descriptive output.
 
-## 9. Interview with Elisabeth
+## 9. Interview with a speech-language pathologist
 
 ### 9.1 Format and ethics
 
-Semi-structured interview, approximately 60-90 minutes, with the practising
-speech-language pathologist Elisabeth (also a fellow master's student;
+Semi-structured interview, approximately 60-90 minutes, with a practising
+speech-language pathologist (also a fellow master's student;
 informed consent procedure follows the standard outlined in Appendix A of
 the thesis). The interview is audio-recorded with consent and transcribed
 for analysis. Consent and any limitations on quotation are documented
@@ -368,7 +368,7 @@ deliverable in its own right; it is interview material.
 - No interactivity beyond next/previous and a free-text comment field for
   the interview note.
 
-The mockup is presented to Elisabeth as a discussion artifact and is
+The mockup is presented to the speech-language pathologist as a discussion artifact and is
 described briefly in §5.4 as part of the interview framing. If
 implemented, a screenshot is included as a figure; if not implemented, the
 section drops the screenshot without further consequence.
@@ -392,7 +392,7 @@ Three tables and one figure:
 
 - **Table 4.X** Divergence typology with counts and one representative pair
   per bucket.
-- **Excerpt summaries** from the Elisabeth interview, organized by typology
+- **Excerpt summaries** from the interview, organized by typology
   bucket.
 
 ### 11.3 §5.4 Discussion of SQ3
@@ -439,7 +439,7 @@ The Limitations section will explicitly note:
   for SVF or FAS).
 - The single thesis-author rater (Branch B) or the small rater pool (Branch
   A) — both inherit BNT-relevant linguistic-intuition expertise but not
-  clinical practice expertise; the interview with Elisabeth partially but
+  clinical practice expertise; the interview with a speech-language pathologist partially but
   not fully compensates for this.
 - The per-category sample sizes are small and per-category Spearman ρ
   estimates are noisy; the analysis is reported descriptively.

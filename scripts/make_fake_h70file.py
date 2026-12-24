@@ -3,7 +3,7 @@
 Every fake person gets the BNT answers of a random participant in the synthetic
 BNT file and the animals of a random participant in the synthetic SVF file, some
 of them with spoken filler added. MMSE, MoCA, sex, education and age are random
-and unrelated to the answers. The delivered scores are our own counts, give or
+and unrelated to the answers. The delivered scores are the pipeline's own counts, give or
 take 1. Nothing here comes from H70.
 
 Usage:

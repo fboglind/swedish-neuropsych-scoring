@@ -1,4 +1,4 @@
-"""Tests for the H70 command line, on fake and invented people (Phase 6, sections 6 to 8)."""
+"""Tests for the H70 command line, on fake and invented people (Phase 6)."""
 import copy
 import csv
 import json
@@ -185,7 +185,7 @@ def test_bnt_score_points_to_the_other_setting(tmp_path):
     people = [person(i, BNT=", ".join(answers), bnt_score="28") for i in range(1, 11)]
     path = write(tmp_path, people)
     code, checks, text = run_check(path, tmp_path)
-    assert checks["bnt_score"] == "WARN" and "closer to our `exact` count" in text
+    assert checks["bnt_score"] == "WARN" and "closer to the `exact` count" in text
     assert run_check(path, tmp_path, "--bnt-scoring", "exact")[1]["bnt_score"] == "PASS"
 
 

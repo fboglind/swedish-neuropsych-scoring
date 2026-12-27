@@ -1,11 +1,8 @@
 # Phase 6 — H70: Closeness of Naming Errors and MoCA
 
-Methodology note for the run on the H70 file (BNT, SVF, MMSE, MoCA). Companion to
-`phase_5_sq3_methodology.md`. Everything below is fixed before the real file is
-scored; later changes are recorded with date and reason in the deviations log at
-the end.
+Methodology note for the run on the H70 file (BNT, SVF, MMSE, MoCA).
 
-The pipeline runs on a closed platform and only summary tables leave it. This
+The pipeline is meant to run on a closed platform, only summary tables leave it. This
 repository holds no H70 data.
 
 **The question.** Do embeddings of wrong BNT answers say something about cognition
@@ -54,7 +51,7 @@ It is a list per picture plus one rule: a compound that ends in the target, with
 
 ### D3. Long answers
 
-People talk while they name pictures. The answer word is found in four steps:
+Presumably, people talk while they name pictures. The answer word is found in four steps:
 
 1. Remove filler words (`stop_words` in the config).
 2. Words such as *nej* and *eller* start a new attempt. Only the last attempt with a content word counts, because Tallberg scores the final word choice.

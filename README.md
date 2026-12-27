@@ -47,11 +47,12 @@ python -m venv venv && source venv/bin/activate
 pip install -e .
 ```
 
-GPU is recommended for the transformer models but is not required; every pipeline accepts `--mock` to run with placeholder embeddings (no model download, no GPU), which is the quickest way to verify the pipeline end to end.
+GPU is recommended for the transformer models but is not required. The BNT, SVF and H70 pipelines accept `--mock` to run with placeholder embeddings (no model download, no GPU), which is the quickest way to verify them end to end. The FAS pipeline uses no embeddings, so it has no `--mock` option and never downloads a model.
 
 > **Note** `EmbeddingGemma-300M` is gated on Hugging Face and requires a
 > token and license acknowledgement. The other models download without
-> authentication. Models are selected via `configs/_default_configs.yaml`.
+> authentication. The BNT and SVF pipelines select a model with `--model`; the
+> multi-model comparison reads its list from `configs/_default_configs.yaml`.
 
 ## Data
 
@@ -65,7 +66,7 @@ The synthetic datasets are in `data/xlsx/`:
 
 These are committed here for convenience and reproducibility. The **canonical,
 citable version** of the synthetic dataset is archived at Språkbanken Text
-(Kokkinakis, 2026): `https://doi.org/10.23695/06j6-0j33.
+(Kokkinakis, 2026): <https://doi.org/10.23695/06j6-0j33>.
 
 Generated outputs (scored CSVs, figures, embedding caches) are written to `data/processed/` and are reproducible from the pipelines above.
 
@@ -76,8 +77,9 @@ the SALDO graph with:
 python scripts/build_saldo_graph.py
 ```
 
-Checksums for the expected resource files are committed
-(`data/lexical/*.sha256`) so you can verify your downloads.
+The script downloads `saldo.xml` if it is missing and writes its SHA-256 checksum to
+`data/lexical/saldo.xml.sha256`. The thesis used the version with checksum
+`141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a`.
 
 ## Running the pipelines
 
@@ -91,6 +93,9 @@ python bnt_pipeline.py --data data/xlsx/sweBNT-syntheticData_v3.xlsx
 python bnt_pipeline.py --model sbert-swedish        # primary thesis model
 python bnt_pipeline.py --mock                        # no GPU / no download
 ```
+
+Without `--model`, the BNT pipeline uses `kb-bert`. The main BNT results in the thesis
+need `--model sbert-swedish`. The SVF pipeline uses `sbert-swedish` by default.
 
 **SVF** — fluency counts and cluster metrics:
 
@@ -133,11 +138,13 @@ on the platform in `docs/phase_6_run_guide.md`.
 
 | Thesis question                     | Code                                                         |
 | ----------------------------------- | ------------------------------------------------------------ |
-| SQ1 — BNT graded vs. binary scoring | `bnt_pipeline.py`, `src/thesis_project/scoring/graded_scorer.py`, `binary_scorer.py` |
+| SQ1 — BNT graded vs. binary scoring | `bnt_pipeline.py` (both scores)                              |
 | SQ2 — SVF cluster metrics           | `svf_pipeline.py`, `src/thesis_project/scoring/svf_scorer.py` |
 | SQ3 — human-rater alignment         | `scripts/sq3_analyze.py`, `src/thesis_project/evaluation/sq3_*.py` |
 
-Per-phase methodology notes are in `docs/`.
+Per-phase methodology notes are in `docs/`. Known errors in the submitted thesis are
+listed in [`docs/errata.md`](docs/errata.md); the BNT pipeline is kept as it was, so that
+it still reproduces the thesis.
 
 
 ## Tests
@@ -152,4 +159,4 @@ not require the full lexical resources.
 
 ## License
 
-See [LICENSE](LICENSE (MIT)).
+MIT, see [LICENSE](LICENSE).

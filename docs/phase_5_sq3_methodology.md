@@ -465,8 +465,18 @@ The Limitations section will explicitly note:
 
 > Any deviation from this protocol made after rating commences must be
 > recorded here, with date and reason. Empty at time of writing.
-"2026-05-XX: Identified upstream normalization bug stripping va from gradskiva. Bug fixed in BNT preprocessor (issue #N); BNT scored-results regenerated. Affects ≤48 pairs in the original eligible pool."
-"2026-05-XX: Added pair-level deduplication to sq3_sampling.py between eligibility filtering and quartile assignment. Eligibility unit changed from row to unique (target, normalized_response) pair. Reproducibility preserved via stable sort + keep-first semantics."
+
+- **2026-05-08** (entry corrected 2026-12-27). Found that the BNT normalisation strips
+  the final *va* from *gradskiva*, so that 48 correct answers are scored as wrong. This
+  entry used to say that the bug was fixed and the BNT results regenerated. That was not
+  done: `bnt_pipeline.py`, the BNT results and the SQ3 sample all contain the bug. The 48
+  answers form one of the 331 eligible pairs, *gradskiva* → *gradskiva* (cosine 0.70),
+  and that pair is among the 200 rated. Without it, ρ for Swedish SBERT is still 0.67.
+  See `errata.md`.
+- **2026-05-08.** Added pair-level deduplication to `sq3_sampling.py`, between the
+  eligibility filter and the quartile assignment. The eligibility unit changed from the
+  row to the unique `(target, normalized_response)` pair. The draw is still reproducible
+  (stable sort, keep first).
 
 ---
 

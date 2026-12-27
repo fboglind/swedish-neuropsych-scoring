@@ -11,10 +11,10 @@ paths:
   scripts_dir: scripts
   tests_dir: tests
 
-# Default model for single-model pipelines (config['model']).
-# Kept equal to the *primary* model (selected in §4.1.3) so that
-# default runs reproduce the reported tables. KB-BERT is the base
-# encoder this model is fine-tuned from; it is NOT the default.
+# The *primary* model of the thesis (selected in §4.1.3). For reference
+# only: the pipelines do not read this block, they take --model.
+# svf_pipeline.py defaults to this model, but bnt_pipeline.py defaults
+# to kb-bert, so the reported BNT tables need --model sbert-swedish.
 model:
   name: "KBLab/sentence-bert-swedish-cased"
   embedding_strategy: "mean_pooling"

@@ -23,8 +23,9 @@ paraphasia scoring research.
 > **Note on columns.** Participant responses start at the **third column**
 > (spreadsheet column C, header `User-1`) in BNT, and at the **second column**
 > (column B, header `User-1`) in SVF and FAS. The intervening/leading empty
-> column is an export artifact. There are 100 unique participants; some `User-*`
-> headers carry an Excel `.1` suffix (e.g. `User-2.1`) from the export.
+> column is an export artifact. Each file has 100 participants. In the BNT file the
+> headers `User-2` and `User-34` occur twice (`User-3` and `User-33` are missing);
+> pandas reads the second ones as `User-2.1` and `User-34.1`.
 
 ### sweBNT-syntheticData_v3.xlsx — Boston Naming Test
 
@@ -129,8 +130,10 @@ The loader treats each empty slot as an absent word for that letter.
 ## MMSE (new in v3)
 
 Every test file now carries an `MMSE` metadata row (Mini-Mental State
-Examination, 0–30). Values are aligned per participant across the three tests and
-were used for the MMSE-prediction analyses in the pipeline. MMSE is synthetic and
+Examination, 0–30). The values belong to the participants of that file only: the
+three tests were generated separately, so the same `User-*` ID is a different person
+in each file, and the files must not be joined on it. The SVF and FAS values were
+used for the MMSE-prediction analyses. MMSE is synthetic and
 inherits all caveats of LLM-generated data; it is **not** a validated cognitive
 score.
 
@@ -150,8 +153,8 @@ data/
 
 ## Notes
 
-- Column-naming quirks: some `User-*` headers carry an Excel `.1` suffix
-  (`User-2.1`, `User-34.1`) from export; there are 100 unique participants.
+- Column-naming quirk: `User-2` and `User-34` occur twice in the BNT header and are
+  read as `User-2.1` and `User-34.1`; there are still 100 participants.
 - Response data includes realistic errors: semantic paraphasias, circumlocutions,
   and superordinate substitutions.
 - Earlier versions (`v1`, `v2`) used different filenames and lacked the MMSE row;
@@ -165,7 +168,7 @@ Synthetic data generated January 2026 for the thesis *Embedding-Based Graded
 Scoring of Paraphasic Errors in Neuropsychological Language Tests*.
 
 The canonical, citable version of this dataset is archived at Språkbanken Text
-(Kokkinakis, 2026): `https://doi.org/10.23695/06j6-0j33. Please cite that DOI when
+(Kokkinakis, 2026): <https://doi.org/10.23695/06j6-0j33>. Please cite that DOI when
 referring to the data.
 
 Contact: Dimitrios Kokkinakis (dimitrios.kokkinakis@svenska.gu.se)

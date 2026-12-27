@@ -112,7 +112,7 @@ is configured in `configs/_default_configs.yaml`.
 
 ## H70 runs
 
-`h70pipeline.py` scores BNT and SVF answers from a clinical file (H70) and tests
+`h70pipeline.py` scores BNT and SVF answers from a data file (H70) and tests
 whether the closeness of naming errors says anything about MoCA beyond the ordinary
 score. It is meant to be run on a closed platform, and only summary
 tables leave it.

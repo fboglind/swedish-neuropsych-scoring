@@ -1,6 +1,6 @@
 # Phase 4c-FAS-Troyer — methodology notes
 
-This document records the pre-registered methodological decisions
+This document records the methodological decisions
 behind the FAS phonemic clustering work and the
 `scripts/fas_linz_regression.py` analysis. The scorer, rule module,
 and regression script all quote these decisions in their docstrings;

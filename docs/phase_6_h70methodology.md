@@ -181,11 +181,3 @@ Filled in after `check` and before `run` (D9, step 4).
 | `--bnt-scoring` | | | |
 | `--moca-education-point` | | | |
 
-## 4. Deviations log
-
-> Any deviation from this note after the freeze must be recorded here, with date and
-> reason. Empty at the time of writing.
-
----
-
-*Date: 2026-12-23. Frozen when the commit is tagged (D9, step 1).*

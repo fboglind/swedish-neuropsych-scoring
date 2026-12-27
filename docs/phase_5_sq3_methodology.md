@@ -176,10 +176,6 @@ Implementation:
 - The rater fills these in any spreadsheet tool (LibreOffice, Excel, Google
   Sheets) and commits the completed file.
 
-No bespoke web interface is built. The simplicity of the tool is deliberate:
-a rating tool that is itself a research artifact distracts from the rating
-task and complicates reproducibility.
-
 ### 5.4 Rater training
 
 Before the live rating session, each rater works through a 20-pair training
@@ -468,11 +464,12 @@ The Limitations section will explicitly note:
 ## 15. Deviations log
 
 > Any deviation from this protocol made after rating commences must be
-> recorded here, with date and reason. Empty at time of pre-registration.
+> recorded here, with date and reason. Empty at time of writing.
 "2026-05-XX: Identified upstream normalization bug stripping va from gradskiva. Bug fixed in BNT preprocessor (issue #N); BNT scored-results regenerated. Affects ≤48 pairs in the original eligible pool."
 "2026-05-XX: Added pair-level deduplication to sq3_sampling.py between eligibility filtering and quartile assignment. Eligibility unit changed from row to unique (target, normalized_response) pair. Reproducibility preserved via stable sort + keep-first semantics."
+
 ---
 
-*Pre-registration date: 2026-05-07.*
+*Pre-specification date: 2026-05-07.*
 *Author: Fredrik Boglind. Companion to `phase_4b_linz_methodology.md` and*
 *`phase_4c_fas_troyer_methodology.md`.*

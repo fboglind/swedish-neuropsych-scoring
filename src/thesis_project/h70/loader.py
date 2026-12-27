@@ -1,4 +1,4 @@
-"""loader.py: read the H70 file (Phase 6, section 2).
+"""loader.py: read the H70 file (Phase 6).
 
 Messages name columns and row numbers, never answers or IDs. Rows are numbered
 as in a spreadsheet: the header is row 1 and the first person is row 2.

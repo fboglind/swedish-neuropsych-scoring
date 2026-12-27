@@ -1,4 +1,4 @@
-"""Tests for the H70 loader (Phase 6, section 2). Every person here is invented."""
+"""Tests for the H70 loader (Phase 6). Every person here is invented."""
 import csv
 import os
 import subprocess

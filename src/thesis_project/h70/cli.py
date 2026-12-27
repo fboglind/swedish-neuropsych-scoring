@@ -1,4 +1,4 @@
-"""cli.py: the command line of the H70 pipeline (Phase 6, section 6).
+"""cli.py: the command line of the H70 pipeline (Phase 6).
 
     python h70pipeline.py check --input FILE --out h70out      # needs no model
     python h70pipeline.py run   --input FILE --out h70out
@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     except H70FileError as error:
         print(f"STOP: {error}", file=sys.stderr)
     except Exception as error:  # its message could quote an answer, so only say where it happened
-        print(f"STOP: unexpected {type(error).__name__}. Send these lines to Fredrik:",
+        print(f"STOP: unexpected {type(error).__name__} in:",
               file=sys.stderr)
         for frame in traceback.extract_tb(error.__traceback__):
             print(f"  {Path(frame.filename).name}:{frame.lineno} in {frame.name}", file=sys.stderr)
@@ -117,8 +117,8 @@ def check(args: argparse.Namespace, cfg: dict) -> int:
 
     for status, name, detail in checks:
         print(f"{status:4}  {name.strip('`')}: {detail.replace('`', '')}")
-    print(f"\nReport:              {tables / 'check_report.md'}")
-    print(f"Review, do not send: {keep / 'review_answers.csv'}")
+    print(f"\nReport:            {tables / 'check_report.md'}")
+    print(f"Answers to review: {keep / 'review_answers.csv'} (stays on the platform)")
     return int(any(status == "STOP" for status, _, _ in checks))
 
 
@@ -175,7 +175,7 @@ def run(args: argparse.Namespace, cfg: dict) -> int:
 
     print(f"\n{'MOCK, the numbers mean nothing. ' if args.mock else ''}"
           f"{main_result(main_table, settings.min_persons, small)}")
-    print(f"\nSend this folder:     {tables}\nDo not send this one: {keep}")
+    print(f"\nSummary tables:    {tables}\nIndividual data:   {keep} (stays on the platform)")
     return 0
 
 
@@ -189,7 +189,7 @@ def chosen_models(cfg: dict, wanted: list[str] | None) -> tuple[str, ...]:
 
 
 def output_folders(out: Path) -> tuple[Path, Path]:
-    """tables/ may be sent to Fredrik, keep_on_platform/ may not."""
+    """tables/ holds summaries, keep_on_platform/ holds answers and data on individuals."""
     folders = out / "tables", out / "keep_on_platform"
     for folder in folders:
         folder.mkdir(parents=True, exist_ok=True)

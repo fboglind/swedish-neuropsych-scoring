@@ -1,4 +1,4 @@
-"""report.py: what is written to the output folder (Phase 6, sections 7 and 8).
+"""report.py: what is written to the output folder (Phase 6).
 
 ``tables/`` may leave the platform: no answers, no IDs, and no number that rests
 on 1 to 4 people. ``keep_on_platform/`` may not leave it.
@@ -224,7 +224,7 @@ def _bnt_section(data: h70Data, answers: pd.DataFrame, small: int, scoring: str,
         f"People: {people(n, small)}. Share of their answers under each setting:",
         markdown_table(["", *(f"`{s}`" for s in SCORINGS)], rows),
         f"Answers with more than three content words: {long or 'not shown'}.",
-        "Both of our counts against `bnt_score` (difference = ours minus delivered). "
+        "Both computed counts against `bnt_score` (difference = computed minus delivered). "
         "The choice of `--bnt-scoring` rests on this and on how `bnt_score` was made (D2):",
         _agreement_markdown(agreement, small),
     ])
@@ -252,11 +252,11 @@ def _bnt_score_check(agreement: pd.DataFrame, scoring: str, small: int) -> tuple
     other = next(s for s in SCORINGS if s != scoring)
     closeness = {s: (row["share_within_1"], row["share_equal"]) for s, row in fit.items()}
     if closeness[other] > closeness[scoring]:
-        return "WARN", name, f"closer to our `{other}` count than to `{scoring}`, the setting in use"
+        return "WARN", name, f"closer to the `{other}` count than to `{scoring}`, the setting in use"
     within = closeness[scoring][0]
     if within < GOOD_AGREEMENT:
-        return "WARN", name, f"within 1 of our `{scoring}` count for only {percent(within)}"
-    return "PASS", name, f"within 1 of our `{scoring}` count for {percent(within)}"
+        return "WARN", name, f"within 1 of the `{scoring}` count for only {percent(within)}"
+    return "PASS", name, f"within 1 of the `{scoring}` count for {percent(within)}"
 
 
 def _svf_section(data: h70Data, small: int, checks: list) -> str:
@@ -278,7 +278,7 @@ def _svf_section(data: h70Data, small: int, checks: list) -> str:
         "## 4. SVF",
         markdown_table(["Words per person", "People", "Median", "5th percentile",
                         "95th percentile"], rows),
-        f"Empty lists: {people(empty, small)}. Our counts against `svf_score`:",
+        f"Empty lists: {people(empty, small)}. Computed counts against `svf_score`:",
         _agreement_markdown(agreement, small),
     ])
 
@@ -352,15 +352,15 @@ def _spread(values: pd.Series, small: int) -> list[str]:
 
 
 def _agreement(persons: pd.DataFrame, counts: pd.DataFrame, delivered: str) -> pd.DataFrame:
-    return agreement_table(counts.join(persons[[delivered]])).set_index("ours")
+    return agreement_table(counts.join(persons[[delivered]])).set_index("computed")
 
 
 def _agreement_markdown(agreement: pd.DataFrame, small: int) -> str:
     rows = []
-    for ours, row in agreement.iterrows():
+    for computed, row in agreement.iterrows():
         cells = [number(row["mean_difference"], 2), percent(row["share_equal"]),
                  percent(row["share_within_1"]), number(row["spearman"], 2)]
-        rows.append([f"`{ours}`", people(row["n"], small),
+        rows.append([f"`{computed}`", people(row["n"], small),
                      *(cells if row["n"] >= small else [""] * len(cells))])
     return markdown_table(["Our count", "People", "Mean difference", "Equal", "Within 1",
                            "Spearman"], rows)

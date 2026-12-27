@@ -1,8 +1,7 @@
-"""analysis.py: the statistics of Phase 6 (section 5).
+"""analysis.py: the statistics of Phase 6.
 
-The decisions below were fixed before the real file was scored. F is Fredrik, the main author;
-D is the supervisor, who runs the pipeline on the platform. Sections and steps refer to the
-phase instructions; D1 to D9 are also in docs/phase_6_h70methodology.md.
+The decisions below were fixed before the real file was scored. They are also in
+docs/phase_6_h70methodology.md.
 
 ### D1. Main test
 
@@ -39,7 +38,7 @@ There are two settings:
 | `--bnt-scoring` | Correct answers | Ordinary score in D1 |
 |---|---|---|
 | `tallberg` (default) | the target, a synonym or a narrower word | `bnt_score` from the file |
-| `exact` | only the target, as in the thesis | our own exact count |
+| `exact` | only the target, as in the thesis | the pipeline's exact count |
 
 The setting decides which answers are wrong, and so which answers enter closeness. The ordinary
 score follows it, so that both sides of the test use the same definition. Every run reports the
@@ -47,10 +46,9 @@ other setting as well (R12).
 
 **`tallberg`** follows the published Swedish norms (Tallberg 2005). Narrower words such as
 *tennisracket* for *racket* and *dromedar* for *kamel* are correct. Broader and neighbouring
-words are wrong (*glob* for *jordglob*). This matters: of her 111 healthy adults, 56 named the
-racket with a narrower word and 55 with the target. Her paper gives rules, not a full list of
-accepted words, so the paper should call this scoring "following Tallberg", not "Tallberg's
-scoring".
+words are wrong (*glob* for *jordglob*). This matters: of the 111 healthy adults in the norms,
+56 named the racket with a narrower word and 55 with the target. The paper gives rules, not a
+full list of accepted words, so this scoring follows Tallberg but is not identical to it.
 
 It is a list per picture plus one rule: a compound that ends in the target, with at least three
 letters before it, is a narrower word. Definite and plural forms count as the same word. There
@@ -63,10 +61,10 @@ synthetic file it finds 1,653 correct answers where the thesis found 1,514. Clos
 something slightly different here, because a person who prefers narrower words gets more "wrong"
 answers.
 
-**Who decides.** D confirms the setting after `check` and before `run`, so without having seen
-any result (D9). The question to settle is how `bnt_score` was made. If it accepts words such as
-*tennisracket*, keep `tallberg`. If it accepts only the exact word, use `exact`. If nobody
-knows, keep the default.
+**Choosing the setting.** The setting is confirmed after `check` and before `run`, without any
+result having been seen (D9). It depends on how `bnt_score` was made: `tallberg` if it accepts
+words such as *tennisracket*, `exact` if it accepts only the exact word, and the default if this
+is not known.
 
 ### D3. Long answers
 
@@ -79,9 +77,9 @@ People talk while they name pictures. The answer word is found in four steps:
 4. Otherwise the answer word is the last content word before the first word in `cut_before`,
    such as a preposition or *som*: *kompass* in "en kompass till en båt".
 
-`answers.py` in section 3 is the exact definition. It was fixed on four fictional rows and
-made-up answers, so it will sometimes pick the wrong word in real speech. The review in D9 is
-there to catch that. The whole answer is embedded as well and reported in D7.
+The exact definition is in `answers.py`. It was fixed on invented answers, so it will sometimes
+pick the wrong word in real speech. The review in D9 is there to catch that. The whole answer is
+embedded as well and reported in D7.
 
 ### D4. Graded score
 
@@ -98,8 +96,8 @@ part of D1.
 ### D5. MoCA, education and sex
 
 The official MoCA total includes 1 extra point for 12 years of education or less, up to the
-maximum of 30. It has no correction for sex. We do not know yet which total the file holds, so
-there is a flag:
+maximum of 30. It has no correction for sex. Which total the file holds is not known, so there
+is a flag:
 
 - `--moca-education-point included` (default): use `MOCA` as it is.
 - `--moca-education-point not-included`: add 1 point where `EDU` is 12 or less, up to 30.
@@ -135,7 +133,7 @@ whatever it shows.
 | R3 | outcome is the mean of standardised MMSE and standardised MoCA |
 | R4 | the other setting of the MoCA education point |
 | R5 | covariates are sex and education only |
-| R6 | the other ordinary score: our own `tallberg` count under `tallberg`, `bnt_score` under `exact` |
+| R6 | the other ordinary score: the pipeline's `tallberg` count under `tallberg`, `bnt_score` under `exact` |
 | R7 | only wrong answers with at most three content words |
 | R8 | only people with at least one wrong answer |
 | R9 | turned round: one row per wrong answer, picture-centred similarity ~ standardised MoCA + ordinary score + covariates, standard errors clustered by person |
@@ -161,16 +159,15 @@ whatever it shows.
 
 ### D9. Check, freeze, run once
 
-1. F commits code, config and methodology note, and tags the commit (suggested: `h70-v1`) before
-   D starts.
-2. D runs `check`. It reports counts only and must not compute any relation between BNT or SVF
-   and MMSE or MoCA.
-3. D reads `review_answers.csv` (answers and how many people gave them, no IDs, no test scores)
-   and adds missing synonyms or filler words to `configs/h70.yaml` on the platform.
-4. D confirms the two settings that depend on how the file was made, `--bnt-scoring` (D2) and
-   `--moca-education-point` (D5). F writes them in the methodology note, with the reason.
-   Nothing else may change after the tag.
-5. D runs `run`, once. A rerun because of a bug is logged with date and reason in the
+1. Code, config and methodology note are frozen under a tag before the real file is scored.
+2. `check` reports counts only and computes no relation between BNT or SVF and MMSE or MoCA.
+3. After `check`, missing synonyms and filler words may be added to the word lists in
+   `configs/h70.yaml`, based on `review_answers.csv` (answers and how many people gave them, no
+   IDs, no test scores).
+4. The two settings that depend on how the file was made, `--bnt-scoring` (D2) and
+   `--moca-education-point` (D5), are confirmed before `run` and recorded in the methodology
+   note with the reason. Nothing else changes after the tag.
+5. `run` is done once. A rerun because of a bug is logged with date and reason in the
    methodology note.
 """
 from __future__ import annotations
@@ -194,7 +191,7 @@ POWER_FACTOR = 2.8  # smallest effect found with 80% power, in standard errors
 COEFFICIENT_COLUMNS = ["estimate", "se", "ci_low", "ci_high", "p", "n", "delta_r2",
                        "smallest_detectable"]
 
-AGREEMENT_PAIRS = [  # our count, the delivered one
+AGREEMENT_PAIRS = [  # computed count, delivered count
     ("correct_tallberg", "bnt_score"),
     ("correct_exact", "bnt_score"),
     ("unique_words", "svf_score"),
@@ -532,20 +529,20 @@ def cohens_d(a: pd.Series, b: pd.Series) -> float:
 # ── Agreement with the delivered counts ──
 
 def agreement_table(people: pd.DataFrame) -> pd.DataFrame:
-    """How well our counts match the delivered ones. Difference = ours minus delivered."""
+    """How well the computed counts match the delivered ones. Difference = computed - delivered."""
     rows = []
-    for ours, delivered in AGREEMENT_PAIRS:
-        if ours not in people:
+    for computed, delivered in AGREEMENT_PAIRS:
+        if computed not in people:
             continue
-        both = people[[ours, delivered]].dropna().astype(float)
-        difference = both[ours] - both[delivered]
+        both = people[[computed, delivered]].dropna().astype(float)
+        difference = both[computed] - both[delivered]
         rows.append({
-            "ours": ours,
+            "computed": computed,
             "delivered": delivered,
             "n": len(both),
             "mean_difference": difference.mean(),
             "share_equal": (difference == 0).mean(),
             "share_within_1": (difference.abs() <= 1).mean(),
-            "spearman": spearman(both[ours], both[delivered]),
+            "spearman": spearman(both[computed], both[delivered]),
         })
     return pd.DataFrame(rows)

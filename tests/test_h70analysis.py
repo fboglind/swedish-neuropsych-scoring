@@ -392,7 +392,7 @@ def test_noise_is_not_predicted():
     assert np.mean(gains) > -0.01
 
 
-# ── The real models (section 10), only with RUN_HEAVY_TESTS=1 ──
+# ── The real models, only with RUN_HEAVY_TESTS=1 ──
 
 HEAVY = pytest.mark.skipif(os.environ.get("RUN_HEAVY_TESTS") != "1",
                            reason="Heavy test, set RUN_HEAVY_TESTS=1 to run.")

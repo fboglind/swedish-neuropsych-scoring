@@ -5,19 +5,15 @@ Methodology note for the run on the H70 file (BNT, SVF, MMSE, MoCA). Companion t
 scored; later changes are recorded with date and reason in the deviations log at
 the end.
 
-**Who does what.** F is the main author, who never sees the data. D is the
-supervisor, who runs the pipeline on H70's closed platform, following
-`phase_6_run_guide.md`, and sends back summary tables. This repository holds no
-H70 data.
+The pipeline runs on a closed platform and only summary tables leave it. This
+repository holds no H70 data.
 
 **The question.** Do embeddings of wrong BNT answers say something about cognition
 (MoCA) that the ordinary BNT score and the number of don't-knows do not?
 
 ## 1. Decisions
 
-"Section 3" in D3 means section 3 of the phase instructions; the code is
-`src/thesis_project/h70/answers.py`. The same text is in the docstring of
-`analysis.py`.
+The same text is in the docstring of `src/thesis_project/h70/analysis.py`.
 
 ### D1. Main test
 
@@ -44,17 +40,17 @@ There are two settings:
 | `--bnt-scoring` | Correct answers | Ordinary score in D1 |
 |---|---|---|
 | `tallberg` (default) | the target, a synonym or a narrower word | `bnt_score` from the file |
-| `exact` | only the target, as in the thesis | our own exact count |
+| `exact` | only the target, as in the thesis | the pipeline's exact count |
 
 The setting decides which answers are wrong, and so which answers enter closeness. The ordinary score follows it, so that both sides of the test use the same definition. Every run reports the other setting as well (R12).
 
-**`tallberg`** follows the published Swedish norms (Tallberg 2005). Narrower words such as *tennisracket* for *racket* and *dromedar* for *kamel* are correct. Broader and neighbouring words are wrong (*glob* for *jordglob*). This matters: of her 111 healthy adults, 56 named the racket with a narrower word and 55 with the target. Her paper gives rules, not a full list of accepted words, so the paper should call this scoring "following Tallberg", not "Tallberg's scoring".
+**`tallberg`** follows the published Swedish norms (Tallberg 2005). Narrower words such as *tennisracket* for *racket* and *dromedar* for *kamel* are correct. Broader and neighbouring words are wrong (*glob* for *jordglob*). This matters: of the 111 healthy adults in the norms, 56 named the racket with a narrower word and 55 with the target. The paper gives rules, not a full list of accepted words, so this scoring follows Tallberg but is not identical to it.
 
 It is a list per picture plus one rule: a compound that ends in the target, with at least three letters before it, is a narrower word. Definite and plural forms count as the same word. There is no fuzzy spelling match, because Tallberg counts sound errors as wrong.
 
 **`exact`** is there for comparison with the thesis. Synonyms, narrower words and inflected forms are wrong and get their similarity. The definition of a correct word is the thesis's, but the answer cleaning is the new one (D3), so the counts are not identical to the thesis: on the synthetic file it finds 1,653 correct answers where the thesis found 1,514. Closeness also means something slightly different here, because a person who prefers narrower words gets more "wrong" answers.
 
-**Who decides.** D confirms the setting after `check` and before `run`, so without having seen any result (D9). The question to settle is how `bnt_score` was made. If it accepts words such as *tennisracket*, keep `tallberg`. If it accepts only the exact word, use `exact`. If nobody knows, keep the default.
+**Choosing the setting.** The setting is confirmed after `check` and before `run`, without any result having been seen (D9). It depends on how `bnt_score` was made: `tallberg` if it accepts words such as *tennisracket*, `exact` if it accepts only the exact word, and the default if this is not known.
 
 ### D3. Long answers
 
@@ -65,7 +61,7 @@ People talk while they name pictures. The answer word is found in four steps:
 3. If that attempt contains a correct word (D2), the answer is correct.
 4. Otherwise the answer word is the last content word before the first word in `cut_before`, such as a preposition or *som*: *kompass* in "en kompass till en båt".
 
-`answers.py` in section 3 is the exact definition. It was fixed on four fictional rows and made-up answers, so it will sometimes pick the wrong word in real speech. The review in D9 is there to catch that. The whole answer is embedded as well and reported in D7.
+The exact definition is in `answers.py`. It was fixed on invented answers, so it will sometimes pick the wrong word in real speech. The review in D9 is there to catch that. The whole answer is embedded as well and reported in D7.
 
 ### D4. Graded score
 
@@ -78,7 +74,7 @@ The difference matters: in the thesis data Swedish SBERT gives *dromedar* 0.42 a
 
 ### D5. MoCA, education and sex
 
-The official MoCA total includes 1 extra point for 12 years of education or less, up to the maximum of 30. It has no correction for sex. We do not know yet which total the file holds, so there is a flag:
+The official MoCA total includes 1 extra point for 12 years of education or less, up to the maximum of 30. It has no correction for sex. Which total the file holds is not known, so there is a flag:
 
 - `--moca-education-point included` (default): use `MOCA` as it is.
 - `--moca-education-point not-included`: add 1 point where `EDU` is 12 or less, up to 30.
@@ -108,7 +104,7 @@ Each row repeats D1 with one change. The main test decides; the table is reporte
 | R3 | outcome is the mean of standardised MMSE and standardised MoCA |
 | R4 | the other setting of the MoCA education point |
 | R5 | covariates are sex and education only |
-| R6 | the other ordinary score: our own `tallberg` count under `tallberg`, `bnt_score` under `exact` |
+| R6 | the other ordinary score: the pipeline's `tallberg` count under `tallberg`, `bnt_score` under `exact` |
 | R7 | only wrong answers with at most three content words |
 | R8 | only people with at least one wrong answer |
 | R9 | turned round: one row per wrong answer, picture-centred similarity ~ standardised MoCA + ordinary score + covariates, standard errors clustered by person |
@@ -124,11 +120,11 @@ Each row repeats D1 with one change. The main test decides; the table is reporte
 
 ### D9. Check, freeze, run once
 
-1. F commits code, config and methodology note, and tags the commit (suggested: `h70-v1`) before D starts.
-2. D runs `check`. It reports counts only and must not compute any relation between BNT or SVF and MMSE or MoCA.
-3. D reads `review_answers.csv` (answers and how many people gave them, no IDs, no test scores) and adds missing synonyms or filler words to `configs/h70.yaml` on the platform.
-4. D confirms the two settings that depend on how the file was made, `--bnt-scoring` (D2) and `--moca-education-point` (D5). F writes them in the methodology note, with the reason. Nothing else may change after the tag.
-5. D runs `run`, once. A rerun because of a bug is logged with date and reason in the methodology note.
+1. Code, config and methodology note are frozen under a tag before the real file is scored.
+2. `check` reports counts only and computes no relation between BNT or SVF and MMSE or MoCA.
+3. After `check`, missing synonyms and filler words may be added to the word lists in `configs/h70.yaml`, based on `review_answers.csv` (answers and how many people gave them, no IDs, no test scores).
+4. The two settings that depend on how the file was made, `--bnt-scoring` (D2) and `--moca-education-point` (D5), are confirmed before `run` and recorded in the methodology note with the reason. Nothing else changes after the tag.
+5. `run` is done once. A rerun because of a bug is logged with date and reason in the methodology note.
 
 ## 2. Details settled while building the code
 
@@ -176,9 +172,9 @@ These are not covered by D1 to D9. All were settled on synthetic data.
 three models load at the revisions in the config, and Swedish SBERT gives the eight
 reference similarities of the thesis within 0.002 (checked 2026-12-23).
 
-## 3. Settings confirmed by D
+## 3. Confirmed settings
 
-Filled in by F after `check` and before `run` (D9, step 4).
+Filled in after `check` and before `run` (D9, step 4).
 
 | Setting | Value | Reason | Date |
 |---|---|---|---|
@@ -193,4 +189,3 @@ Filled in by F after `check` and before `run` (D9, step 4).
 ---
 
 *Date: 2026-12-23. Frozen when the commit is tagged (D9, step 1).*
-*Author: Fredrik Boglind. Companion to `phase_5_sq3_methodology.md`.*

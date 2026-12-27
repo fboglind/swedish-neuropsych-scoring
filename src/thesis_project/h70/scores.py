@@ -1,4 +1,4 @@
-"""scores.py: what each answer counts as, and the scores per person (Phase 6, section 4)."""
+"""scores.py: what each answer counts as, and the scores per person (Phase 6)."""
 from __future__ import annotations
 
 from functools import lru_cache

@@ -110,7 +110,7 @@ Available `--model` values: `kb-bert`, `sbert-swedish`, `e5-large`,
 Qwen3, EmbeddingGemma, and Harrier variants used for model-sensitivity analysis)
 is configured in `configs/_default_configs.yaml`.
 
-## H70 runs
+## :white_check_mark:  H70 runs :white_check_mark:
 
 `h70pipeline.py` scores BNT and SVF answers from a data file (H70) and tests
 whether the closeness of naming errors says anything about MoCA beyond the ordinary

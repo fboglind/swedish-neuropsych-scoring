@@ -1,6 +1,6 @@
 """analysis.py: the statistics of Phase 6.
 
-The decisions below were fixed before the real file was scored. They are also in
+The decisions below are also in
 docs/phase_6_h70methodology.md.
 
 ### D1. Main test

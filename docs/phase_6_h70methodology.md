@@ -2,11 +2,8 @@
 
 Methodology note for the run on the H70 file (BNT, SVF, MMSE, MoCA).
 
-The pipeline is meant to run on a closed platform, only summary tables leave it. This
-repository holds no H70 data.
-
-**The question.** Do embeddings of wrong BNT answers say something about cognition
-(MoCA) that the ordinary BNT score and the number of don't-knows do not?
+**Do embeddings of wrong BNT answers say something about cognition
+(MoCA) that the ordinary BNT score and the number of don't-knows do not?**
 
 ## 1. Decisions
 
@@ -88,7 +85,6 @@ Sex, education and age are covariates because all three predicted MoCA in the Sw
 | Saga-v1 | BNT closeness only | with the prompt its model page gives for semantic similarity |
 | Saga-v2 | BNT closeness only | the word as it is |
 
-Revisions are pinned in the config. No model is added, dropped or re-prompted after the freeze.
 
 ### D7. Robustness table
 
@@ -171,10 +167,4 @@ reference similarities of the thesis within 0.002 (checked 2026-12-23).
 
 ## 3. Confirmed settings
 
-Filled in after `check` and before `run` (D9, step 4).
-
-| Setting | Value | Reason | Date |
-|---|---|---|---|
-| `--bnt-scoring` | | | |
-| `--moca-education-point` | | | |
-
+[Fill in when decided]
